@@ -1,0 +1,1417 @@
+{
+    "type": "MySQLNotebook",
+    "version": "1.0",
+    "caption": "DB Notebook",
+    "content": "DROP SCHEMA university_schema;\nCREATE SCHEMA university_schema;\nUSE university_schema;\nCREATE TABLE professors (\n    professor_id INT UNIQUE PRIMARY KEY AUTO_INCREMENT,\n    professor_name VARCHAR(45) NOT NULL,\n    professor_email VARCHAR(60) UNIQUE,\n    professor_phone CHAR(14) UNIQUE\n);\nINSERT INTO professors (professor_name, professor_email, professor_phone) VALUES ('Joseph Hansen', 'joehansen@bottega.edu', '(188)-427-1399');\nINSERT INTO professors (professor_name, professor_email, professor_phone) VALUES ('George Jensen', 'gjensen@bottega.edu', '(847)-359-9874');\nINSERT INTO professors (professor_name, professor_email, professor_phone) VALUES ('Adam Farnes', 'yourbestprof@bottega.edu', '(874)-234-5739');\nINSERT INTO professors (professor_name, professor_email, professor_phone) VALUES ('Bob Green', 'thinkgreen@bottega.edu', '(374)-234-3245');\nINSERT INTO professors (professor_name, professor_email, professor_phone) VALUES ('Dave Nalther', 'weirdguy@bottega.edu', '(340)-984-2349');\nSELECT * FROM professors;\nCREATE TABLE courses (\n    course_id INT UNIQUE PRIMARY KEY AUTO_INCREMENT,\n    course_code VARCHAR(15) UNIQUE KEY,\n    course_name VARCHAR(45),\n    course_credits TINYINT,\n    course_professor_id INT,\n    FOREIGN KEY (course_professor_id) REFERENCES professors(professor_id)\n);\nINSERT INTO courses (course_code, course_name, course_credits, course_professor_id) VALUES (\"CS 1010\", \"Introduction to computer science.\", 3, 1);\nINSERT INTO courses (course_code, course_name, course_credits, course_professor_id) VALUES (\"CS 2010\", \"Advanced computer science\", 3, 1);\nINSERT INTO courses (course_code, course_name, course_credits, course_professor_id) VALUES (\"ECON 1010\", \"Basic economics\", 3, 2);\nINSERT INTO courses (course_code, course_name, course_credits, course_professor_id) VALUES ('GEO 1000', 'Physical Geography', 3, 3);\nINSERT INTO courses (course_code, course_name, course_credits, course_professor_id) VALUES ('FIN 1010', 'Introduction to personal finance', 3, 4);\nINSERT INTO courses (course_code, course_name, course_credits, course_professor_id) VALUES ('BIOL 1010', 'Introduction to biology', 3, 5);\nSELECT * FROM courses;\nCREATE TABLE students (\n    student_id INT UNIQUE PRIMARY KEY AUTO_INCREMENT,\n    student_name VARCHAR(45) NOT NULL,\n    student_email VARCHAR(60) UNIQUE,\n    student_phone CHAR(14) UNIQUE\n);\nINSERT INTO students (student_name, student_email, student_phone) VALUES (\"Samuel Wheelwright\", \"samuel.wheelwright@gmail.com\", NULL);\nINSERT INTO students (student_name, student_email, student_phone) VALUES (\"Sarah Smith\", \"sarahmetalmaker@hotmail.com\", \"(243)-894-0947\");\nINSERT INTO students (student_name, student_email, student_phone) VALUES ('Cole Dillmont', 'cdmont@gmail.com', '(598)-398-8754');\nINSERT INTO students (student_name, student_email, student_phone) VALUES ('Rachel Brake', NULL, '(093)-875-9832');\nINSERT INTO students (student_name, student_email, student_phone) VALUES ('Harry Hamilton', 'hhman@gmail.com', '(874)-236-8345');\nSELECT * FROM students;\nCREATE TABLE grades (\n    grade_id INT UNIQUE PRIMARY KEY AUTO_INCREMENT,\n    grade_value DECIMAL(18, 3) NOT NULL,\n    grade_student_id INT NOT NULL,\n    grade_course_id INT NOT NULL,\n    FOREIGN KEY (grade_student_id) REFERENCES students(student_id),\n    FOREIGN KEY (grade_course_id) REFERENCES courses(course_id)\n);\nINSERT INTO grades (grade_value, grade_student_id, grade_course_id) VALUES (1.0, 1, 1);\nINSERT INTO grades (grade_value, grade_student_id, grade_course_id) VALUES (0.95, 1, 2);\nINSERT INTO grades (grade_value, grade_student_id, grade_course_id) VALUES (0.91, 1, 3);\nINSERT INTO grades (grade_value, grade_student_id, grade_course_id) VALUES (0.87, 2, 3);\nINSERT INTO grades (grade_value, grade_student_id, grade_course_id) VALUES (0.79, 3, 4);\nINSERT INTO grades (grade_value, grade_student_id, grade_course_id) VALUES (0.83, 3, 1);\nINSERT INTO grades (grade_value, grade_student_id, grade_course_id) VALUES (0.76, 4, 5);\nINSERT INTO grades (grade_value, grade_student_id, grade_course_id) VALUES (0.28, 5, 6);\nINSERT INTO grades (grade_value, grade_student_id, grade_course_id) VALUES (0.82, 5, 4);\nINSERT INTO grades (grade_value, grade_student_id, grade_course_id) VALUES (0.82, 5, 5);\nSELECT * FROM grades;\n",
+    "options": {
+        "tabSize": 4,
+        "indentSize": 4,
+        "insertSpaces": true,
+        "defaultEOL": "LF",
+        "trimAutoWhitespace": true
+    },
+    "viewState": {
+        "cursorState": [
+            {
+                "inSelectionMode": false,
+                "selectionStart": {
+                    "lineNumber": 62,
+                    "column": 1
+                },
+                "position": {
+                    "lineNumber": 62,
+                    "column": 1
+                }
+            }
+        ],
+        "viewState": {
+            "scrollLeft": 0,
+            "firstPosition": {
+                "lineNumber": 47,
+                "column": 1
+            },
+            "firstPositionDeltaTop": -1
+        },
+        "contributionsState": {
+            "editor.contrib.folding": {},
+            "editor.contrib.wordHighlighter": false
+        }
+    },
+    "contexts": [
+        {
+            "state": {
+                "start": 1,
+                "end": 2,
+                "language": "mysql",
+                "result": {
+                    "type": "text",
+                    "text": [
+                        {
+                            "type": 2,
+                            "index": 0,
+                            "resultId": "8eff758d-4a72-48e7-dbc6-cb81b869e79d",
+                            "content": "OK, 4 rows affected in 11.481ms"
+                        },
+                        {
+                            "type": 2,
+                            "index": 1,
+                            "resultId": "08ad3232-73d8-4b92-8e1b-228bc1be0686",
+                            "content": "OK, 1 row affected in 1.425ms"
+                        }
+                    ]
+                },
+                "currentHeight": 28,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 30
+                        },
+                        "contentStart": 1,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 30,
+                            "length": 33
+                        },
+                        "contentStart": 31,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": []
+        },
+        {
+            "state": {
+                "start": 3,
+                "end": 3,
+                "language": "mysql",
+                "result": {
+                    "type": "text",
+                    "text": [
+                        {
+                            "type": 2,
+                            "index": 0,
+                            "resultId": "e7bd90fb-caa8-44d3-a95c-ac7988098fbf",
+                            "content": "OK, 0 records retrieved in 0.325ms"
+                        }
+                    ]
+                },
+                "currentHeight": 28,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 22
+                        },
+                        "contentStart": 0,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": []
+        },
+        {
+            "state": {
+                "start": 4,
+                "end": 9,
+                "language": "mysql",
+                "result": {
+                    "type": "text",
+                    "text": [
+                        {
+                            "type": 2,
+                            "index": 0,
+                            "resultId": "b0e41be4-c0f2-494a-fcf2-5fa3dd1c47b6",
+                            "content": "OK, 0 records retrieved in 5.583ms"
+                        }
+                    ]
+                },
+                "currentHeight": 28,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 201
+                        },
+                        "contentStart": 0,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": []
+        },
+        {
+            "state": {
+                "start": 10,
+                "end": 14,
+                "language": "mysql",
+                "result": {
+                    "type": "text",
+                    "text": [
+                        {
+                            "type": 2,
+                            "index": 0,
+                            "resultId": "913ff605-6b63-4a75-d1bd-78fc54168076",
+                            "content": "OK, 1 row affected in 1.517ms"
+                        },
+                        {
+                            "type": 2,
+                            "index": 1,
+                            "resultId": "cebfc76e-1756-4678-ebd1-5e86fa63f651",
+                            "content": "OK, 1 row affected in 0.674ms"
+                        },
+                        {
+                            "type": 2,
+                            "index": 2,
+                            "resultId": "a45637de-755c-43bf-e191-1344025651e8",
+                            "content": "OK, 1 row affected in 0.818ms"
+                        },
+                        {
+                            "type": 2,
+                            "index": 3,
+                            "resultId": "36544f37-a6fe-4b93-e6dc-4455eb1b3f73",
+                            "content": "OK, 1 row affected in 0.58ms"
+                        },
+                        {
+                            "type": 2,
+                            "index": 4,
+                            "resultId": "64aac8fb-8c10-42bb-db37-717351ce0de4",
+                            "content": "OK, 1 row affected in 0.473ms"
+                        }
+                    ]
+                },
+                "currentHeight": 28,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 142
+                        },
+                        "contentStart": 0,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 142,
+                            "length": 141
+                        },
+                        "contentStart": 143,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 283,
+                            "length": 144
+                        },
+                        "contentStart": 284,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 427,
+                            "length": 140
+                        },
+                        "contentStart": 428,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 567,
+                            "length": 141
+                        },
+                        "contentStart": 568,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": []
+        },
+        {
+            "state": {
+                "start": 15,
+                "end": 15,
+                "language": "mysql",
+                "result": {
+                    "type": "resultIds",
+                    "list": [
+                        "b7278f31-1de1-4e0d-b1a4-821a3a9f29b4"
+                    ]
+                },
+                "currentHeight": 36,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 25
+                        },
+                        "contentStart": 0,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": [
+                {
+                    "tabId": "570cd06b-d57e-474c-a602-f071a900f559",
+                    "resultId": "b7278f31-1de1-4e0d-b1a4-821a3a9f29b4",
+                    "rows": [
+                        {
+                            "0": 1,
+                            "1": "Joseph Hansen",
+                            "2": "joehansen@bottega.edu",
+                            "3": "(188)-427-1399"
+                        },
+                        {
+                            "0": 2,
+                            "1": "George Jensen",
+                            "2": "gjensen@bottega.edu",
+                            "3": "(847)-359-9874"
+                        },
+                        {
+                            "0": 3,
+                            "1": "Adam Farnes",
+                            "2": "yourbestprof@bottega.edu",
+                            "3": "(874)-234-5739"
+                        },
+                        {
+                            "0": 4,
+                            "1": "Bob Green",
+                            "2": "thinkgreen@bottega.edu",
+                            "3": "(374)-234-3245"
+                        },
+                        {
+                            "0": 5,
+                            "1": "Dave Nalther",
+                            "2": "weirdguy@bottega.edu",
+                            "3": "(340)-984-2349"
+                        }
+                    ],
+                    "columns": [
+                        {
+                            "title": "professor_id",
+                            "field": "0",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": true,
+                            "nullable": false,
+                            "autoIncrement": true
+                        },
+                        {
+                            "title": "professor_name",
+                            "field": "1",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "professor_email",
+                            "field": "2",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        },
+                        {
+                            "title": "professor_phone",
+                            "field": "3",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        }
+                    ],
+                    "executionInfo": {
+                        "text": "OK, 5 records retrieved in 0.293ms"
+                    },
+                    "totalRowCount": 5,
+                    "hasMoreRows": false,
+                    "currentPage": 0,
+                    "index": 0,
+                    "sql": "SELECT * FROM professors",
+                    "updatable": true,
+                    "fullTableName": "professors"
+                }
+            ]
+        },
+        {
+            "state": {
+                "start": 16,
+                "end": 23,
+                "language": "mysql",
+                "result": {
+                    "type": "text",
+                    "text": [
+                        {
+                            "type": 2,
+                            "index": 0,
+                            "resultId": "2f8afb64-f684-492a-e33a-ac0c073fe3b9",
+                            "content": "OK, 0 records retrieved in 7.866ms"
+                        }
+                    ]
+                },
+                "currentHeight": 28,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 278
+                        },
+                        "contentStart": 0,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": []
+        },
+        {
+            "state": {
+                "start": 24,
+                "end": 29,
+                "language": "mysql",
+                "result": {
+                    "type": "text",
+                    "text": [
+                        {
+                            "type": 2,
+                            "index": 0,
+                            "resultId": "f56ec01b-ebce-4dc9-c4b8-843f1d2e76f5",
+                            "content": "OK, 1 row affected in 2.749ms"
+                        },
+                        {
+                            "type": 2,
+                            "index": 1,
+                            "resultId": "234aacaa-87d8-428c-e977-1c334487b0b6",
+                            "content": "OK, 1 row affected in 1.07ms"
+                        },
+                        {
+                            "type": 2,
+                            "index": 2,
+                            "resultId": "f8ca3bb5-b14b-4bb6-fa40-3ea7eb729bd0",
+                            "content": "OK, 1 row affected in 0.815ms"
+                        },
+                        {
+                            "type": 2,
+                            "index": 3,
+                            "resultId": "ae66cd92-e526-4fa9-ac21-d2a6d80854a4",
+                            "content": "OK, 1 row affected in 0.872ms"
+                        },
+                        {
+                            "type": 2,
+                            "index": 4,
+                            "resultId": "a69bbe33-28eb-47f9-f53f-3e333e7f0f2c",
+                            "content": "OK, 1 row affected in 0.658ms"
+                        },
+                        {
+                            "type": 2,
+                            "index": 5,
+                            "resultId": "083d7af9-1fd8-475e-d161-44e1be86b578",
+                            "content": "OK, 1 row affected in 0.807ms"
+                        }
+                    ]
+                },
+                "currentHeight": 28,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 146
+                        },
+                        "contentStart": 0,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 146,
+                            "length": 139
+                        },
+                        "contentStart": 147,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 285,
+                            "length": 131
+                        },
+                        "contentStart": 286,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 416,
+                            "length": 133
+                        },
+                        "contentStart": 417,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 549,
+                            "length": 147
+                        },
+                        "contentStart": 550,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 696,
+                            "length": 139
+                        },
+                        "contentStart": 697,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": []
+        },
+        {
+            "state": {
+                "start": 30,
+                "end": 30,
+                "language": "mysql",
+                "result": {
+                    "type": "resultIds",
+                    "list": [
+                        "511238fa-b5b8-4f9e-cbdd-98d1488d5a93"
+                    ]
+                },
+                "currentHeight": 36,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 22
+                        },
+                        "contentStart": 0,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": [
+                {
+                    "tabId": "570cd06b-d57e-474c-a602-f071a900f559",
+                    "resultId": "511238fa-b5b8-4f9e-cbdd-98d1488d5a93",
+                    "rows": [
+                        {
+                            "0": 1,
+                            "1": "CS 1010",
+                            "2": "Introduction to computer science.",
+                            "3": 3,
+                            "4": 1
+                        },
+                        {
+                            "0": 2,
+                            "1": "CS 2010",
+                            "2": "Advanced computer science",
+                            "3": 3,
+                            "4": 1
+                        },
+                        {
+                            "0": 3,
+                            "1": "ECON 1010",
+                            "2": "Basic economics",
+                            "3": 3,
+                            "4": 2
+                        },
+                        {
+                            "0": 4,
+                            "1": "GEO 1000",
+                            "2": "Physical Geography",
+                            "3": 3,
+                            "4": 3
+                        },
+                        {
+                            "0": 5,
+                            "1": "FIN 1010",
+                            "2": "Introduction to personal finance",
+                            "3": 3,
+                            "4": 4
+                        },
+                        {
+                            "0": 6,
+                            "1": "BIOL 1010",
+                            "2": "Introduction to biology",
+                            "3": 3,
+                            "4": 5
+                        }
+                    ],
+                    "columns": [
+                        {
+                            "title": "course_id",
+                            "field": "0",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": true,
+                            "nullable": false,
+                            "autoIncrement": true
+                        },
+                        {
+                            "title": "course_code",
+                            "field": "1",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        },
+                        {
+                            "title": "course_name",
+                            "field": "2",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        },
+                        {
+                            "title": "course_credits",
+                            "field": "3",
+                            "dataType": {
+                                "type": 1,
+                                "flags": [
+                                    "UNSIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 3,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "BOOL",
+                                    "BOOLEAN",
+                                    "INT1"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        },
+                        {
+                            "title": "course_professor_id",
+                            "field": "4",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        }
+                    ],
+                    "executionInfo": {
+                        "text": "OK, 6 records retrieved in 0.36ms"
+                    },
+                    "totalRowCount": 6,
+                    "hasMoreRows": false,
+                    "currentPage": 0,
+                    "index": 0,
+                    "sql": "SELECT * FROM courses",
+                    "updatable": true,
+                    "fullTableName": "courses"
+                }
+            ]
+        },
+        {
+            "state": {
+                "start": 31,
+                "end": 36,
+                "language": "mysql",
+                "result": {
+                    "type": "text",
+                    "text": [
+                        {
+                            "type": 2,
+                            "index": 0,
+                            "resultId": "9463597b-e0c4-4498-ff6f-2c9041ddb6b1",
+                            "content": "OK, 0 records retrieved in 6.262ms"
+                        }
+                    ]
+                },
+                "currentHeight": 28,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 191
+                        },
+                        "contentStart": 0,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": []
+        },
+        {
+            "state": {
+                "start": 37,
+                "end": 41,
+                "language": "mysql",
+                "result": {
+                    "type": "text",
+                    "text": [
+                        {
+                            "type": 2,
+                            "index": 0,
+                            "resultId": "e72e1d61-52d3-46af-c61f-83d060f9351a",
+                            "content": "OK, 1 row affected in 1.527ms"
+                        },
+                        {
+                            "type": 2,
+                            "index": 1,
+                            "resultId": "508c6009-ad11-45c2-efc1-46b0fc288d6c",
+                            "content": "OK, 1 row affected in 0.79ms"
+                        },
+                        {
+                            "type": 2,
+                            "index": 2,
+                            "resultId": "abb00e0d-c45d-4eac-d0ef-0610bfdc277c",
+                            "content": "OK, 1 row affected in 0.508ms"
+                        },
+                        {
+                            "type": 2,
+                            "index": 3,
+                            "resultId": "27677888-a728-4568-a1ce-fe5dc82a4c98",
+                            "content": "OK, 1 row affected in 0.714ms"
+                        },
+                        {
+                            "type": 2,
+                            "index": 4,
+                            "resultId": "0081b54d-b0bc-4cfa-dbab-c53b148b6f88",
+                            "content": "OK, 1 row affected in 1.135ms"
+                        }
+                    ]
+                },
+                "currentHeight": 28,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 134
+                        },
+                        "contentStart": 0,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 134,
+                            "length": 139
+                        },
+                        "contentStart": 135,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 273,
+                            "length": 130
+                        },
+                        "contentStart": 274,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 403,
+                            "length": 115
+                        },
+                        "contentStart": 404,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 518,
+                            "length": 130
+                        },
+                        "contentStart": 519,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": []
+        },
+        {
+            "state": {
+                "start": 42,
+                "end": 42,
+                "language": "mysql",
+                "result": {
+                    "type": "resultIds",
+                    "list": [
+                        "152a70db-fbd9-4211-9d65-d7b7f0f0252c"
+                    ]
+                },
+                "currentHeight": 36,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 23
+                        },
+                        "contentStart": 0,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": [
+                {
+                    "tabId": "570cd06b-d57e-474c-a602-f071a900f559",
+                    "resultId": "152a70db-fbd9-4211-9d65-d7b7f0f0252c",
+                    "rows": [
+                        {
+                            "0": 1,
+                            "1": "Samuel Wheelwright",
+                            "2": "samuel.wheelwright@gmail.com",
+                            "3": null
+                        },
+                        {
+                            "0": 2,
+                            "1": "Sarah Smith",
+                            "2": "sarahmetalmaker@hotmail.com",
+                            "3": "(243)-894-0947"
+                        },
+                        {
+                            "0": 3,
+                            "1": "Cole Dillmont",
+                            "2": "cdmont@gmail.com",
+                            "3": "(598)-398-8754"
+                        },
+                        {
+                            "0": 4,
+                            "1": "Rachel Brake",
+                            "2": null,
+                            "3": "(093)-875-9832"
+                        },
+                        {
+                            "0": 5,
+                            "1": "Harry Hamilton",
+                            "2": "hhman@gmail.com",
+                            "3": "(874)-236-8345"
+                        }
+                    ],
+                    "columns": [
+                        {
+                            "title": "student_id",
+                            "field": "0",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": true,
+                            "nullable": false,
+                            "autoIncrement": true
+                        },
+                        {
+                            "title": "student_name",
+                            "field": "1",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "student_email",
+                            "field": "2",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        },
+                        {
+                            "title": "student_phone",
+                            "field": "3",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": true,
+                            "autoIncrement": false,
+                            "default": null
+                        }
+                    ],
+                    "executionInfo": {
+                        "text": "OK, 5 records retrieved in 0.304ms"
+                    },
+                    "totalRowCount": 5,
+                    "hasMoreRows": false,
+                    "currentPage": 0,
+                    "index": 0,
+                    "sql": "SELECT * FROM students",
+                    "updatable": true,
+                    "fullTableName": "students"
+                }
+            ]
+        },
+        {
+            "state": {
+                "start": 43,
+                "end": 50,
+                "language": "mysql",
+                "result": {
+                    "type": "text",
+                    "text": [
+                        {
+                            "type": 2,
+                            "index": 0,
+                            "resultId": "8834e3b2-144f-46fa-8a43-e4c7916dd18c",
+                            "content": "OK, 0 records retrieved in 11.878ms"
+                        }
+                    ]
+                },
+                "currentHeight": 28,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 318
+                        },
+                        "contentStart": 0,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": []
+        },
+        {
+            "state": {
+                "start": 51,
+                "end": 60,
+                "language": "mysql",
+                "result": {
+                    "type": "text",
+                    "text": [
+                        {
+                            "type": 2,
+                            "index": 0,
+                            "resultId": "e9c91702-ce55-4978-fc81-54f78b1d6f5f",
+                            "content": "OK, 1 row affected in 3.37ms"
+                        },
+                        {
+                            "type": 2,
+                            "index": 1,
+                            "resultId": "b8835b39-6376-4ec5-e8e7-1c71ed96e746",
+                            "content": "OK, 1 row affected in 0.711ms"
+                        },
+                        {
+                            "type": 2,
+                            "index": 2,
+                            "resultId": "efb44809-bfe3-4211-cc29-8eb16756036c",
+                            "content": "OK, 1 row affected in 0.504ms"
+                        },
+                        {
+                            "type": 2,
+                            "index": 3,
+                            "resultId": "4164ea34-40a1-4b94-84f0-5732bf06ea74",
+                            "content": "OK, 1 row affected in 0.524ms"
+                        },
+                        {
+                            "type": 2,
+                            "index": 4,
+                            "resultId": "7b3586af-8ce1-4c70-e8e4-a9530b100577",
+                            "content": "OK, 1 row affected in 0.489ms"
+                        },
+                        {
+                            "type": 2,
+                            "index": 5,
+                            "resultId": "e257e3c7-b9a9-4642-c0e3-8b34ccce2052",
+                            "content": "OK, 1 row affected in 0.626ms"
+                        },
+                        {
+                            "type": 2,
+                            "index": 6,
+                            "resultId": "63a84c2c-f2d0-4174-f67b-08596b7458ef",
+                            "content": "OK, 1 row affected in 0.492ms"
+                        },
+                        {
+                            "type": 2,
+                            "index": 7,
+                            "resultId": "a3e30a60-b5fd-4ea5-f6eb-f477ca25bf63",
+                            "content": "OK, 1 row affected in 0.47ms"
+                        },
+                        {
+                            "type": 2,
+                            "index": 8,
+                            "resultId": "bc45f3d1-d2f3-4a6a-cc5a-32e6c095822b",
+                            "content": "OK, 1 row affected in 0.454ms"
+                        },
+                        {
+                            "type": 2,
+                            "index": 9,
+                            "resultId": "81608fd3-d587-4f62-fca1-3a817d8614bf",
+                            "content": "OK, 1 row affected in 0.716ms"
+                        }
+                    ]
+                },
+                "currentHeight": 158,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 87
+                        },
+                        "contentStart": 0,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 87,
+                            "length": 89
+                        },
+                        "contentStart": 88,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 176,
+                            "length": 89
+                        },
+                        "contentStart": 177,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 265,
+                            "length": 89
+                        },
+                        "contentStart": 266,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 354,
+                            "length": 89
+                        },
+                        "contentStart": 355,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 443,
+                            "length": 89
+                        },
+                        "contentStart": 444,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 532,
+                            "length": 89
+                        },
+                        "contentStart": 533,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 621,
+                            "length": 89
+                        },
+                        "contentStart": 622,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 710,
+                            "length": 89
+                        },
+                        "contentStart": 711,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 799,
+                            "length": 89
+                        },
+                        "contentStart": 800,
+                        "state": 0
+                    },
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 888,
+                            "length": 0
+                        },
+                        "contentStart": 887,
+                        "state": 3
+                    }
+                ]
+            },
+            "data": []
+        },
+        {
+            "state": {
+                "start": 61,
+                "end": 61,
+                "language": "mysql",
+                "result": {
+                    "type": "resultIds",
+                    "list": [
+                        "be3f1c50-5c7d-4125-807f-ef09185803c4"
+                    ]
+                },
+                "currentHeight": 283,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 21
+                        },
+                        "contentStart": 0,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": [
+                {
+                    "tabId": "570cd06b-d57e-474c-a602-f071a900f559",
+                    "resultId": "be3f1c50-5c7d-4125-807f-ef09185803c4",
+                    "rows": [
+                        {
+                            "0": 1,
+                            "1": "1.000",
+                            "2": 1,
+                            "3": 1
+                        },
+                        {
+                            "0": 2,
+                            "1": "0.950",
+                            "2": 1,
+                            "3": 2
+                        },
+                        {
+                            "0": 3,
+                            "1": "0.910",
+                            "2": 1,
+                            "3": 3
+                        },
+                        {
+                            "0": 4,
+                            "1": "0.870",
+                            "2": 2,
+                            "3": 3
+                        },
+                        {
+                            "0": 5,
+                            "1": "0.790",
+                            "2": 3,
+                            "3": 4
+                        },
+                        {
+                            "0": 6,
+                            "1": "0.830",
+                            "2": 3,
+                            "3": 1
+                        },
+                        {
+                            "0": 7,
+                            "1": "0.760",
+                            "2": 4,
+                            "3": 5
+                        },
+                        {
+                            "0": 8,
+                            "1": "0.280",
+                            "2": 5,
+                            "3": 6
+                        },
+                        {
+                            "0": 9,
+                            "1": "0.820",
+                            "2": 5,
+                            "3": 4
+                        },
+                        {
+                            "0": 10,
+                            "1": "0.820",
+                            "2": 5,
+                            "3": 5
+                        }
+                    ],
+                    "columns": [
+                        {
+                            "title": "grade_id",
+                            "field": "0",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": true,
+                            "nullable": false,
+                            "autoIncrement": true
+                        },
+                        {
+                            "title": "grade_value",
+                            "field": "1",
+                            "dataType": {
+                                "type": 10,
+                                "flags": [
+                                    "UNSIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 65,
+                                "numericScale": 30,
+                                "parameterFormatType": "TwoOrOneOrZero",
+                                "synonyms": [
+                                    "FIXED",
+                                    "NUMERIC",
+                                    "DEC"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "grade_student_id",
+                            "field": "2",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "grade_course_id",
+                            "field": "3",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        }
+                    ],
+                    "executionInfo": {
+                        "text": "OK, 10 records retrieved in 0.396ms"
+                    },
+                    "totalRowCount": 10,
+                    "hasMoreRows": false,
+                    "currentPage": 0,
+                    "index": 0,
+                    "sql": "SELECT * FROM grades",
+                    "updatable": true,
+                    "fullTableName": "grades"
+                }
+            ]
+        },
+        {
+            "state": {
+                "start": 62,
+                "end": 62,
+                "language": "mysql",
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 0
+                        },
+                        "contentStart": 0,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": []
+        }
+    ]
+}

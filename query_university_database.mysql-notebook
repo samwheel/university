@@ -1,0 +1,685 @@
+{
+    "type": "MySQLNotebook",
+    "version": "1.0",
+    "caption": "DB Notebook",
+    "content": "USE university_schema;\nSELECT \n    professor_name,\n    (AVG(grade_value)) AS average_grade\nFROM professors\nJOIN courses ON course_professor_id = professor_id\nJOIN grades ON grade_course_id = course_id\nGROUP BY professor_name\nSELECT\n    student_name,\n    MAX(grade_value) AS max_grade_value\nFROM students\nJOIN grades ON grade_student_id = student_id\nGROUP BY student_name;\nSELECT\n    course_name,\n    student_name\nFROM students\nJOIN grades ON grade_student_id = student_id\nJOIN courses ON course_id = grade_course_id\nGROUP BY student_name, course_name\nORDER BY course_name;\nSELECT\n    course_name,\n    AVG(grade_value) AS average_grade\nFROM courses\nJOIN grades ON grade_course_id = course_id\nGROUP BY course_name\nORDER BY average_grade\nSELECT\n    student_name,\n    professor_name,\n    COUNT(course_professor_id) AS courses_from_professor\nFROM courses\nJOIN professors ON professor_id = course_professor_id\nJOIN grades ON grade_course_id = course_id\nJOIN students ON student_id = grade_student_id\nGROUP BY student_name, professor_name\nORDER BY courses_from_professor DESC;\n",
+    "options": {
+        "tabSize": 4,
+        "indentSize": 4,
+        "insertSpaces": true,
+        "defaultEOL": "LF",
+        "trimAutoWhitespace": true
+    },
+    "viewState": {
+        "cursorState": [
+            {
+                "inSelectionMode": false,
+                "selectionStart": {
+                    "lineNumber": 40,
+                    "column": 1
+                },
+                "position": {
+                    "lineNumber": 40,
+                    "column": 1
+                }
+            }
+        ],
+        "viewState": {
+            "scrollLeft": 0,
+            "firstPosition": {
+                "lineNumber": 23,
+                "column": 1
+            },
+            "firstPositionDeltaTop": 34
+        },
+        "contributionsState": {
+            "editor.contrib.folding": {},
+            "editor.contrib.wordHighlighter": false
+        }
+    },
+    "contexts": [
+        {
+            "state": {
+                "start": 1,
+                "end": 1,
+                "language": "mysql",
+                "result": {
+                    "type": "text",
+                    "text": [
+                        {
+                            "type": 2,
+                            "index": 0,
+                            "resultId": "81dfd981-3266-497c-ca01-ecb581450c90",
+                            "content": "OK, 0 records retrieved in 0.53ms"
+                        }
+                    ]
+                },
+                "currentHeight": 28,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 22
+                        },
+                        "contentStart": 0,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": []
+        },
+        {
+            "state": {
+                "start": 2,
+                "end": 8,
+                "language": "mysql",
+                "result": {
+                    "type": "resultIds",
+                    "list": [
+                        "349ea5d8-9d5d-415c-b5d1-27087e4c3070"
+                    ]
+                },
+                "currentHeight": 36,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 201
+                        },
+                        "contentStart": 0,
+                        "state": 3
+                    }
+                ]
+            },
+            "data": [
+                {
+                    "tabId": "ad9efdb9-101f-41f6-ce36-2d25b5ef732c",
+                    "resultId": "349ea5d8-9d5d-415c-b5d1-27087e4c3070",
+                    "rows": [
+                        {
+                            "0": "Joseph Hansen",
+                            "1": "0.9266667"
+                        },
+                        {
+                            "0": "George Jensen",
+                            "1": "0.8900000"
+                        },
+                        {
+                            "0": "Adam Farnes",
+                            "1": "0.8050000"
+                        },
+                        {
+                            "0": "Bob Green",
+                            "1": "0.7900000"
+                        },
+                        {
+                            "0": "Dave Nalther",
+                            "1": "0.2800000"
+                        }
+                    ],
+                    "columns": [
+                        {
+                            "title": "professor_name",
+                            "field": "0",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "average_grade",
+                            "field": "1",
+                            "dataType": {
+                                "type": 10,
+                                "flags": [
+                                    "UNSIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 65,
+                                "numericScale": 30,
+                                "parameterFormatType": "TwoOrOneOrZero",
+                                "synonyms": [
+                                    "FIXED",
+                                    "NUMERIC",
+                                    "DEC"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        }
+                    ],
+                    "executionInfo": {
+                        "text": "OK, 5 records retrieved in 1.195ms"
+                    },
+                    "totalRowCount": 5,
+                    "hasMoreRows": false,
+                    "currentPage": 0,
+                    "index": 0,
+                    "sql": "SELECT \n    professor_name,\n    (AVG(grade_value)) AS average_grade\nFROM professors\nJOIN courses ON course_professor_id = professor_id\nJOIN grades ON grade_course_id = course_id\nGROUP BY professor_name",
+                    "updatable": false,
+                    "fullTableName": ""
+                }
+            ]
+        },
+        {
+            "state": {
+                "start": 9,
+                "end": 14,
+                "language": "mysql",
+                "result": {
+                    "type": "resultIds",
+                    "list": [
+                        "7eae2ad6-c47c-407c-ef36-995ace9edd61"
+                    ]
+                },
+                "currentHeight": 36,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 146
+                        },
+                        "contentStart": 0,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": [
+                {
+                    "tabId": "ad9efdb9-101f-41f6-ce36-2d25b5ef732c",
+                    "resultId": "7eae2ad6-c47c-407c-ef36-995ace9edd61",
+                    "rows": [
+                        {
+                            "0": "Samuel Wheelwright",
+                            "1": "1.000"
+                        },
+                        {
+                            "0": "Sarah Smith",
+                            "1": "0.870"
+                        },
+                        {
+                            "0": "Cole Dillmont",
+                            "1": "0.830"
+                        },
+                        {
+                            "0": "Rachel Brake",
+                            "1": "0.760"
+                        },
+                        {
+                            "0": "Harry Hamilton",
+                            "1": "0.820"
+                        }
+                    ],
+                    "columns": [
+                        {
+                            "title": "student_name",
+                            "field": "0",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "max_grade_value",
+                            "field": "1",
+                            "dataType": {
+                                "type": 10,
+                                "flags": [
+                                    "UNSIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 65,
+                                "numericScale": 30,
+                                "parameterFormatType": "TwoOrOneOrZero",
+                                "synonyms": [
+                                    "FIXED",
+                                    "NUMERIC",
+                                    "DEC"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        }
+                    ],
+                    "executionInfo": {
+                        "text": "OK, 5 records retrieved in 0.766ms"
+                    },
+                    "totalRowCount": 5,
+                    "hasMoreRows": false,
+                    "currentPage": 0,
+                    "index": 0,
+                    "sql": "SELECT\n    student_name,\n    MAX(grade_value) AS max_grade_value\nFROM students\nJOIN grades ON grade_student_id = student_id\nGROUP BY student_name",
+                    "updatable": false,
+                    "fullTableName": ""
+                }
+            ]
+        },
+        {
+            "state": {
+                "start": 15,
+                "end": 22,
+                "language": "mysql",
+                "result": {
+                    "type": "resultIds",
+                    "list": [
+                        "85cfb13e-bbb0-458c-926e-0dbcf371ea21"
+                    ]
+                },
+                "currentHeight": 283,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 200
+                        },
+                        "contentStart": 0,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": [
+                {
+                    "tabId": "ad9efdb9-101f-41f6-ce36-2d25b5ef732c",
+                    "resultId": "85cfb13e-bbb0-458c-926e-0dbcf371ea21",
+                    "rows": [
+                        {
+                            "0": "Advanced computer science",
+                            "1": "Samuel Wheelwright"
+                        },
+                        {
+                            "0": "Basic economics",
+                            "1": "Samuel Wheelwright"
+                        },
+                        {
+                            "0": "Basic economics",
+                            "1": "Sarah Smith"
+                        },
+                        {
+                            "0": "Introduction to biology",
+                            "1": "Harry Hamilton"
+                        },
+                        {
+                            "0": "Introduction to computer science.",
+                            "1": "Samuel Wheelwright"
+                        },
+                        {
+                            "0": "Introduction to computer science.",
+                            "1": "Cole Dillmont"
+                        },
+                        {
+                            "0": "Introduction to personal finance",
+                            "1": "Rachel Brake"
+                        },
+                        {
+                            "0": "Introduction to personal finance",
+                            "1": "Harry Hamilton"
+                        },
+                        {
+                            "0": "Physical Geography",
+                            "1": "Cole Dillmont"
+                        },
+                        {
+                            "0": "Physical Geography",
+                            "1": "Harry Hamilton"
+                        }
+                    ],
+                    "columns": [
+                        {
+                            "title": "course_name",
+                            "field": "0",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "student_name",
+                            "field": "1",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        }
+                    ],
+                    "executionInfo": {
+                        "text": "OK, 10 records retrieved in 0.747ms"
+                    },
+                    "totalRowCount": 10,
+                    "hasMoreRows": false,
+                    "currentPage": 0,
+                    "index": 0,
+                    "sql": "SELECT\n    course_name,\n    student_name\nFROM students\nJOIN grades ON grade_student_id = student_id\nJOIN courses ON course_id = grade_course_id\nGROUP BY student_name, course_name\nORDER BY course_name",
+                    "updatable": false,
+                    "fullTableName": ""
+                }
+            ]
+        },
+        {
+            "state": {
+                "start": 23,
+                "end": 29,
+                "language": "mysql",
+                "result": {
+                    "type": "resultIds",
+                    "list": [
+                        "52e792b3-fd94-4756-c139-ad0ac51fc4bc"
+                    ]
+                },
+                "currentHeight": 195,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 161
+                        },
+                        "contentStart": 0,
+                        "state": 3
+                    }
+                ]
+            },
+            "data": [
+                {
+                    "tabId": "ad9efdb9-101f-41f6-ce36-2d25b5ef732c",
+                    "resultId": "52e792b3-fd94-4756-c139-ad0ac51fc4bc",
+                    "rows": [
+                        {
+                            "0": "Introduction to biology",
+                            "1": "0.2800000"
+                        },
+                        {
+                            "0": "Introduction to personal finance",
+                            "1": "0.7900000"
+                        },
+                        {
+                            "0": "Physical Geography",
+                            "1": "0.8050000"
+                        },
+                        {
+                            "0": "Basic economics",
+                            "1": "0.8900000"
+                        },
+                        {
+                            "0": "Introduction to computer science.",
+                            "1": "0.9150000"
+                        },
+                        {
+                            "0": "Advanced computer science",
+                            "1": "0.9500000"
+                        }
+                    ],
+                    "columns": [
+                        {
+                            "title": "course_name",
+                            "field": "0",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "average_grade",
+                            "field": "1",
+                            "dataType": {
+                                "type": 10,
+                                "flags": [
+                                    "UNSIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 65,
+                                "numericScale": 30,
+                                "parameterFormatType": "TwoOrOneOrZero",
+                                "synonyms": [
+                                    "FIXED",
+                                    "NUMERIC",
+                                    "DEC"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        }
+                    ],
+                    "executionInfo": {
+                        "text": "OK, 6 records retrieved in 0.75ms"
+                    },
+                    "totalRowCount": 6,
+                    "hasMoreRows": false,
+                    "currentPage": 0,
+                    "index": 0,
+                    "sql": "SELECT\n    course_name,\n    AVG(grade_value) AS average_grade\nFROM courses\nJOIN grades ON grade_course_id = course_id\nGROUP BY course_name\nORDER BY average_grade",
+                    "updatable": false,
+                    "fullTableName": ""
+                }
+            ]
+        },
+        {
+            "state": {
+                "start": 30,
+                "end": 39,
+                "language": "mysql",
+                "result": {
+                    "type": "resultIds",
+                    "list": [
+                        "24562924-ba93-4b61-98b9-d9027fa1fd54"
+                    ]
+                },
+                "currentHeight": 261,
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 334
+                        },
+                        "contentStart": 0,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": [
+                {
+                    "tabId": "ad9efdb9-101f-41f6-ce36-2d25b5ef732c",
+                    "resultId": "24562924-ba93-4b61-98b9-d9027fa1fd54",
+                    "rows": [
+                        {
+                            "0": "Samuel Wheelwright",
+                            "1": "Joseph Hansen",
+                            "2": 2
+                        },
+                        {
+                            "0": "Cole Dillmont",
+                            "1": "Joseph Hansen",
+                            "2": 1
+                        },
+                        {
+                            "0": "Samuel Wheelwright",
+                            "1": "George Jensen",
+                            "2": 1
+                        },
+                        {
+                            "0": "Sarah Smith",
+                            "1": "George Jensen",
+                            "2": 1
+                        },
+                        {
+                            "0": "Cole Dillmont",
+                            "1": "Adam Farnes",
+                            "2": 1
+                        },
+                        {
+                            "0": "Harry Hamilton",
+                            "1": "Adam Farnes",
+                            "2": 1
+                        },
+                        {
+                            "0": "Rachel Brake",
+                            "1": "Bob Green",
+                            "2": 1
+                        },
+                        {
+                            "0": "Harry Hamilton",
+                            "1": "Bob Green",
+                            "2": 1
+                        },
+                        {
+                            "0": "Harry Hamilton",
+                            "1": "Dave Nalther",
+                            "2": 1
+                        }
+                    ],
+                    "columns": [
+                        {
+                            "title": "student_name",
+                            "field": "0",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "professor_name",
+                            "field": "1",
+                            "dataType": {
+                                "type": 17,
+                                "characterMaximumLength": 65535,
+                                "flags": [
+                                    "BINARY",
+                                    "ASCII",
+                                    "UNICODE"
+                                ],
+                                "needsQuotes": true,
+                                "parameterFormatType": "OneOrZero"
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        },
+                        {
+                            "title": "courses_from_professor",
+                            "field": "2",
+                            "dataType": {
+                                "type": 4,
+                                "flags": [
+                                    "SIGNED",
+                                    "ZEROFILL"
+                                ],
+                                "numericPrecision": 10,
+                                "parameterFormatType": "OneOrZero",
+                                "synonyms": [
+                                    "INTEGER",
+                                    "INT4"
+                                ]
+                            },
+                            "inPK": false,
+                            "nullable": false,
+                            "autoIncrement": false
+                        }
+                    ],
+                    "executionInfo": {
+                        "text": "OK, 9 records retrieved in 0.751ms"
+                    },
+                    "totalRowCount": 9,
+                    "hasMoreRows": false,
+                    "currentPage": 0,
+                    "index": 0,
+                    "sql": "SELECT\n    student_name,\n    professor_name,\n    COUNT(course_professor_id) AS courses_from_professor\nFROM courses\nJOIN professors ON professor_id = course_professor_id\nJOIN grades ON grade_course_id = course_id\nJOIN students ON student_id = grade_student_id\nGROUP BY student_name, professor_name\nORDER BY courses_from_professor DESC",
+                    "updatable": false,
+                    "fullTableName": ""
+                }
+            ]
+        },
+        {
+            "state": {
+                "start": 40,
+                "end": 40,
+                "language": "mysql",
+                "currentSet": 1,
+                "statements": [
+                    {
+                        "delimiter": ";",
+                        "span": {
+                            "start": 0,
+                            "length": 0
+                        },
+                        "contentStart": 0,
+                        "state": 0
+                    }
+                ]
+            },
+            "data": []
+        }
+    ]
+}
